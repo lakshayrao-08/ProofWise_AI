@@ -1,0 +1,125 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriClaim AI</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- LOGIN SCREEN -->
+  <section id="auth-screen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="logo">VC</span>
+        <div>
+          <h1>VeriClaim AI</h1>
+          <p>Better evidence. Fairer decisions.</p>
+        </div>
+      </div>
+
+      <div class="role-tabs">
+        <button type="button" class="role-btn active" data-role="merchant">Merchant</button>
+        <button type="button" class="role-btn" data-role="customer">Customer</button>
+      </div>
+
+      <form id="login-form">
+        <label>Email
+          <input id="login-email" type="email" value="lead@brand.com" required />
+        </label>
+        <label>Password
+          <div class="pass-row">
+            <input id="login-pass" type="password" value="demo1234" required />
+            <button type="button" id="toggle-pass" class="ghost-btn">Show</button>
+          </div>
+        </label>
+        <button type="submit" class="btn primary full">Sign In</button>
+      </form>
+      <p id="login-msg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- WORKSPACE SCREEN -->
+  <div id="app-screen" class="app hidden">
+    <header class="topbar">
+      <div>
+        <h2>VeriClaim AI</h2>
+        <span id="session-pill" class="pill"></span>
+      </div>
+      <div class="top-actions">
+        <span id="mode-pill" class="pill warn"></span>
+        <button id="tab-customer" class="tab active" type="button">Customer</button>
+        <button id="tab-merchant" class="tab" type="button">Merchant</button>
+        <button id="logout-btn" class="btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi"><span>Total Claims</span><strong id="kpi-total">0</strong></div>
+      <div class="card kpi"><span>Challenges</span><strong id="kpi-pending">0</strong></div>
+      <div class="card kpi"><span>Duplicates</span><strong id="kpi-dups">0</strong></div>
+      <div class="card kpi"><span>Prevented Loss</span><strong id="kpi-saved">$0.00</strong></div>
+    </section>
+
+    <main id="view-customer" class="grid-2">
+      <form id="claim-form" class="card">
+        <h3>Submit Damage Claim</h3>
+        <div class="row-2">
+          <label>Order ID <input id="order-id" value="ORD-9041" required /></label>
+          <label>SKU <input id="sku" value="ANC-PRO-2" required /></label>
+        </div>
+        <div class="row-2">
+          <label>Amount ($) <input id="amount" type="number" min="1" value="249" required /></label>
+          <label>Days Delivered <input id="days" type="number" min="0" value="5" required /></label>
+        </div>
+        <label>Customer Email <input id="email" type="email" value="buyer@shop.com" required /></label>
+        <label>Damage Description <textarea id="desc" rows="2" required>Left hinge cracked</textarea></label>
+        <div class="row-2">
+          <label>Photo File <input id="file" value="crack.jpg" /></label>
+          <label>Evidence Seed <input id="seed" value="img-v1" /></label>
+        </div>
+        <button class="btn primary full" type="submit">Run Verification Agent</button>
+      </form>
+
+      <section class="card">
+        <h3>Closed-Loop Investigation</h3>
+        <div id="claim-chips" class="chips"></div>
+        <div id="claim-detail" class="empty">No claim selected.</div>
+      </section>
+    </main>
+
+    <main id="view-merchant" class="card hidden">
+      <div class="merchant-head">
+        <h3>Merchant Review Queue</h3>
+        <div class="filters">
+          <input id="search" placeholder="Search claim / SKU..." />
+          <select id="status-filter">
+            <option value="ALL">All Statuses</option>
+            <option value="CHALLENGE_PENDING">CHALLENGE_PENDING</option>
+            <option value="ESCALATED">ESCALATED</option>
+            <option value="APPROVED">APPROVED</option>
+            <option value="REJECTED">REJECTED</option>
+          </select>
+          <button id="refresh-btn" class="btn" type="button">Refresh</button>
+        </div>
+      </div>
+      <label class="override-input">Override Reason
+        <input id="override-reason" value="Verified serial in CRM" />
+      </label>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Claim</th><th>SKU</th><th>Amount</th><th>Uncertainty</th><th>Status</th><th>Dup</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
