@@ -1,0 +1,469 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ProofWise AI Core Palette */
+  --color-ivory: #f7f7f2;
+  --color-ivory-muted: #efefea;
+  --color-stone-line: #e2e3db;
+  --color-forest: #173d2b;
+  --color-forest-deep: #0f2a1e;
+  --color-forest-mid: #1f4f38;
+  --color-charcoal: #171a18;
+  --color-charcoal-surface: #202421;
+  --color-charcoal-line: #2d332f;
+  --color-lime: #c8e36a;
+  --color-lime-hover: #b8d653;
+  --color-lime-soft: #eef5d2;
+  --color-muted: #5a605b;
+  --color-muted-light: #777d78;
+
+  /* Legacy tokens retained for merchant / overview compatibility */
+  --color-navy-950: #060e1f;
+  --color-navy-900: #0a1628;
+  --color-navy-800: #112240;
+  --color-navy-700: #1b3156;
+  --color-navy-600: #29446e;
+
+  --color-electric-50: #eff6ff;
+  --color-electric-100: #dbeafe;
+  --color-electric-200: #bfdbfe;
+  --color-electric-400: #60a5fa;
+  --color-electric-500: #3b82f6;
+  --color-electric-600: #2563eb;
+  --color-electric-700: #1d4ed8;
+}
+
+/* Semantic surface & ink tokens */
+:root {
+  --pw-bg: #f7f7f2;
+  --pw-bg-muted: #efefea;
+  --pw-sidebar: #171a18;
+  --pw-card: #ffffff;
+  --pw-input: #ffffff;
+  --pw-hover: #f2f2ec;
+  --pw-text: #171a18;
+  --pw-text-secondary: #5a605b;
+  --pw-text-muted: #777d78;
+  --pw-border: #e2e3db;
+  --pw-accent: #173d2b;
+  --pw-accent-lime: #c8e36a;
+}
+
+.dark {
+  --pw-bg: #101713;
+  --pw-bg-muted: #16201a;
+  --pw-sidebar: #151e19;
+  --pw-card: #1c2821;
+  --pw-input: #141d18;
+  --pw-hover: #24332a;
+  --pw-text: #f2f5f0;
+  --pw-text-secondary: #a3ada5;
+  --pw-text-muted: #a3ada5;
+  --pw-border: #2c3a31;
+  --pw-accent: #c8e36a;
+  --pw-accent-lime: #c8e36a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: var(--pw-bg);
+    color: var(--pw-text);
+  }
+
+  body {
+    background-color: var(--pw-bg);
+    color: var(--pw-text);
+    @apply antialiased selection:bg-lime-soft selection:text-forest-deep;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: light;
+  }
+
+  .dark input,
+  .dark select,
+  .dark textarea {
+    color-scheme: dark;
+  }
+}
+
+/* Smooth theme transition on key layout containers */
+body,
+header,
+main,
+section,
+article,
+aside,
+table,
+tr,
+input,
+select,
+textarea,
+button {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+/* Semantic Dark Mode overrides (avoids duplicating components across themes) */
+.dark .bg-ivory {
+  background-color: var(--pw-bg);
+}
+
+.dark .bg-ivory\/95 {
+  background-color: rgba(16, 23, 19, 0.94);
+}
+
+.dark .bg-ivory\/70,
+.dark .bg-ivory\/60,
+.dark .bg-ivory\/40 {
+  background-color: var(--pw-input);
+}
+
+.dark button.bg-navy-900 {
+  background-color: #173d2b;
+  color: #f2f5f0;
+  border-color: #c8e36a;
+}
+
+.dark .hover\:border-charcoal\/50:hover,
+.dark .hover\:border-charcoal\/30:hover {
+  border-color: rgba(200, 227, 106, 0.45);
+}
+
+.dark .border-forest\/15,
+.dark .border-forest\/20 {
+  border-color: rgba(200, 227, 106, 0.3);
+}
+
+.dark .bg-ivory-muted {
+  background-color: var(--pw-bg-muted);
+}
+
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90 {
+  background-color: var(--pw-card);
+}
+
+/* Preserve crisp dark sidebar token */
+.dark aside .bg-charcoal {
+  background-color: var(--pw-sidebar);
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/90,
+.dark .bg-slate-50\/80,
+.dark .bg-slate-50\/70 {
+  background-color: var(--pw-bg-muted);
+}
+
+.dark .bg-slate-100 {
+  background-color: #223027;
+}
+
+.dark .text-charcoal,
+.dark .text-navy-900,
+.dark .text-slate-900 {
+  color: var(--pw-text);
+}
+
+.dark .text-muted,
+.dark .text-muted-light,
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: var(--pw-text-secondary);
+}
+
+.dark .text-forest {
+  color: var(--pw-accent-lime);
+}
+
+.dark .hover\:text-charcoal:hover,
+.dark .hover\:text-navy-900:hover {
+  color: var(--pw-text);
+}
+
+.dark .hover\:bg-ivory:hover,
+.dark .hover\:bg-ivory\/60:hover,
+.dark .hover\:bg-ivory-muted:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/80:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: var(--pw-hover);
+}
+
+.dark .border-stone-line,
+.dark .border-slate-200,
+.dark .border-slate-200\/90,
+.dark .border-slate-200\/80,
+.dark .border-slate-100,
+.dark .border-slate-300 {
+  border-color: var(--pw-border);
+}
+
+.dark .divide-stone-line > :not(:last-child),
+.dark .divide-slate-200 > :not(:last-child),
+.dark .divide-slate-100 > :not(:last-child) {
+  border-color: var(--pw-border);
+}
+
+.dark .placeholder\:text-muted-light::placeholder,
+.dark .placeholder\:text-slate-500::placeholder,
+.dark .placeholder\:text-slate-400::placeholder {
+  color: #829086;
+}
+
+/* Keep filled brand buttons legible in Dark Mode */
+.dark button.bg-forest,
+.dark a.bg-forest,
+.dark span.bg-forest {
+  background-color: #173d2b;
+  color: #f2f5f0;
+  border-color: #2c4c3a;
+}
+
+.dark button.bg-forest:hover,
+.dark a.bg-forest:hover {
+  background-color: #20523b;
+}
+
+.dark button.bg-charcoal,
+.dark span.bg-charcoal {
+  background-color: #233329;
+  color: #f2f5f0;
+  border: 1px solid #33473a;
+}
+
+/* Soft semantic tint surfaces in Dark Mode */
+.dark .bg-lime-soft\/75,
+.dark .bg-lime-soft\/70,
+.dark .bg-lime-soft\/60 {
+  background-color: rgba(200, 227, 106, 0.14);
+  border-color: rgba(200, 227, 106, 0.32);
+  color: #e6f2b5;
+}
+
+.dark .text-forest-deep {
+  color: #e6f2b5;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/40 {
+  background-color: rgba(22, 101, 52, 0.24);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.dark .text-emerald-900,
+.dark .text-emerald-800,
+.dark .text-emerald-700 {
+  color: #86efac;
+}
+
+.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/50,
+.dark .bg-amber-50\/40,
+.dark .bg-\[\#F7F1DF\] {
+  background-color: rgba(161, 98, 7, 0.22);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.dark .border-amber-200,
+.dark .border-amber-300,
+.dark .border-\[\#E3D3A6\] {
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.dark .hover\:bg-amber-100:hover,
+.dark .hover\:bg-amber-100\/60:hover {
+  background-color: rgba(180, 115, 15, 0.34);
+}
+
+.dark .text-amber-900,
+.dark .text-amber-800,
+.dark .text-amber-700,
+.dark .text-\[\#6B5416\],
+.dark .text-\[\#5C4914\] {
+  color: #fcd34d;
+}
+
+.dark .bg-red-50,
+.dark .bg-red-50\/40,
+.dark .bg-\[\#F7E8E5\] {
+  background-color: rgba(153, 27, 27, 0.24);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+.dark .border-red-200,
+.dark .border-\[\#E4C2BC\] {
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+.dark .hover\:bg-red-100:hover {
+  background-color: rgba(185, 28, 28, 0.34);
+}
+
+.dark .text-red-800,
+.dark .text-red-700,
+.dark .text-\[\#7F3226\] {
+  color: #fca5a5;
+}
+
+.dark .bg-electric-50,
+.dark .bg-electric-50\/70 {
+  background-color: rgba(37, 99, 235, 0.16);
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.dark .border-electric-200,
+.dark .border-electric-100 {
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+.dark .hover\:bg-electric-50:hover,
+.dark .hover\:bg-electric-50\/30:hover {
+  background-color: rgba(37, 99, 235, 0.22);
+}
+
+.dark .hover\:bg-slate-200\/70:hover {
+  background-color: #29382f;
+}
+
+.dark .text-electric-700 {
+  color: #93c5fd;
+}
+
+.dark span.bg-navy-900 {
+  background-color: #173d2b;
+  color: #c8e36a;
+}
+
+.dark .focus\:bg-white:focus {
+  background-color: #16201a;
+}
+
+.dark .focus\:border-forest:focus {
+  border-color: #c8e36a;
+}
+
+.dark .border-forest {
+  border-color: #c8e36a;
+}
+
+.dark .hover\:border-forest\/50:hover,
+.dark .hover\:border-forest\/40:hover,
+.dark .hover\:border-forest\/35:hover {
+  border-color: rgba(200, 227, 106, 0.55);
+}
+
+/* Keep inputs dark & crisp everywhere */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark select,
+.dark textarea {
+  background-color: var(--pw-input);
+  color: var(--pw-text);
+  border-color: var(--pw-border);
+}
+
+/* Keep subtle white tint inside dark modals/drawers */
+.dark .shadow-2xl,
+.dark .shadow-xl,
+.dark .shadow-lg {
+  box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* Keep left 3D login panel and dark sidebars crisp in both modes */
+.dark .bg-navy-950 {
+  background-color: #151e19;
+}
+
+/* Subtle architectural grid for dark brand panels */
+.bg-grid-forest {
+  background-image:
+    linear-gradient(to right, rgba(200, 227, 106, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 227, 106, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-grid-navy {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-light {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body,
+  header,
+  main,
+  section,
+  article,
+  aside,
+  table,
+  tr,
+  input,
+  select,
+  textarea,
+  button {
+    transition-duration: 0ms !important;
+  }
+  .animate-fade-up {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
